@@ -5,14 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>gorong_gorong</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
         integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
@@ -22,19 +20,6 @@
     <script>
 
         window.onload = () => {
-            var swiper = new Swiper(".mySwiper", {
-                slidesPerView: 1,
-                spaceBetween: 30,
-                loop: true,
-                pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
-                navigation: {
-                    nextEl: ".swiper-button-next",
-                    prevEl: ".swiper-button-prev",
-                },
-            });
 
 
             let topJquery = $('.top_btn');
@@ -346,50 +331,12 @@
     <main class="main">
         <section class="main_visual">
 
-            <!-- 스와이퍼슬라이드 추가 -->
-            <!-- Swiper -->
-            <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
-
-
-                    <div class="swiper-slide">
-                        <div class="video">
-                            <video src="img/pc.mp4" autoplay muted loop class="pc"></video>
-                            <video src="img/main1_mobile.mp4" autoplay muted loop class="mobile"></video>
-                        </div><!-- video end -->
-                        <h2>온 세상 고양이가 <br />
-                            고롱고롱 하겠네</h2>
-                    </div><!-- swiper-slide end -->
-
-
-                    <div class="swiper-slide">
-                        <img src="img/pcmain1-2.jpg" alt="메인1-2">
-                        <div class="text">
-                            <strong>26년차 집사의 꼼꼼한 손</strong>
-                            <p>곁의 아이들에게 주고 싶은 것들을 한땀 한땀 만듭니다.<br />
-                                하루종일 누워있어도 좋을<strong>고운 소재,</strong><br />
-                                즐겁게 긁어도 <strong>괜찮을 마감,</strong><br />
-                                부지런히 힘 묻혀도 <strong>걱정없을 원단.</strong><br />
-                                온세상 고양이가 <strong>고롱고롱</strong> 쉴 수있게,<br />
-                                <strong>수익금의 일부를 쉼터에 기부하고 있어요.</strong>
-                            </p>
-                        </div><!-- .text end -->
-                    </div><!-- swiper-slide end -->
-
-                </div><!-- swiper-wrapper end -->
-
-
-                <div class="swiper-button-next">
-                    <img src="img/main_next.png" alt="다음버튼">
-                </div><!--swiper-button-next  -->
-                <div class="swiper-button-prev">
-                    <img src="img/main_pre.png" alt="이전버튼">
-                </div><!-- swiper-button-prev -->
-
-                <div class="swiper-pagination"></div>
-            </div><!-- swiper mySwiper end -->
-
-            <!-- Swiper JS -->
+            <div class="hero">
+                <canvas class="hero_cat" width="1280" height="720" aria-hidden="true"></canvas>
+                <h2>온 세상 고양이가 <br />
+                    고롱고롱 하겠네</h2>
+                <p class="hint">고양이를 좌우로 쓸어보세요 🐾</p>
+            </div><!-- .hero end -->
         </section><!-- .main_visual end -->
 
 
@@ -398,6 +345,14 @@
         <section class="section-02">
             <div class="inner">
                 <div class="text_wrap" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+                    <h3 class="craft_title">26년차 집사의 꼼꼼한 손</h3>
+                    <p class="craft">곁의 아이들에게 주고 싶은 것들을 한땀 한땀 만듭니다.<br />
+                        하루종일 누워있어도 좋을<strong>고운 소재,</strong><br />
+                        즐겁게 긁어도 <strong>괜찮을 마감,</strong><br />
+                        부지런히 힘 묻혀도 <strong>걱정없을 원단.</strong><br />
+                        온세상 고양이가 <strong>고롱고롱</strong> 쉴 수있게,<br />
+                        <strong>수익금의 일부를 쉼터에 기부하고 있어요.</strong>
+                    </p>
                     <p><strong>다리가 불편한 고양이도, 동그렇게말고 싶어하는 고양이도<br />
                             그저 안락하고 안전하게 쓸 수있는 것을 만들고 싶었죠.</strong><br />
                         그것이 고롱고롱의 시작이었습니다.<br />
@@ -803,6 +758,7 @@
     <script>
         AOS.init();
     </script>
+    <script src="js/hero-scrub.js" defer></script>
 
 </body>
 
