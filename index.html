@@ -58,7 +58,27 @@
 
             //스크롤 이벤트
             gsap.registerPlugin(ScrollTrigger);
-            let scroll = gsap.utils.toArray('.image_wrap .scroll-box li')
+
+            let heroCard = gsap.matchMedia();
+            let heroShrink = (scale) => {
+                gsap.to('.main_visual .hero', {
+                    scale: scale,
+                    '--hero-radius': '32px',
+                    '--stitch': 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.main_visual',
+                        start: 'top top',
+                        end: () => '+=' + window.innerHeight * 0.6,
+                        scrub: true,
+                        invalidateOnRefresh: true
+                    }
+                });
+            };
+            heroCard.add('(min-width: 651px)', () => heroShrink(0.9));
+            heroCard.add('(max-width: 650px)', () => heroShrink(0.95));
+
+            let scroll =gsap.utils.toArray('.image_wrap .scroll-box li')
             let scrollA = gsap.utils.toArray('.image_wrap .scroll-box .a')
             let scrollB = gsap.utils.toArray('.image_wrap .scroll-box .b')
             let scrollC = gsap.utils.toArray('.image_wrap .scroll-box .c')
@@ -69,9 +89,11 @@
                 scrollTrigger: {
                     trigger: '.image_wrap',
                     pin: true,
+                    pinSpacing: true,
                     scrub: 1,
                     start: 'center center',
-                    end: '25%',
+                    end: () => '+=' + (scroll.length - 1) * scroll[0].offsetWidth,
+                    invalidateOnRefresh: true,
                     //markers: true
                 }
 
@@ -138,7 +160,8 @@
                 const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
                 const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
 
-                const h3Top = h3Rect.top + scrollTop;
+                let h3Top = 0;
+                for (let el = h3Elem; el; el = el.offsetParent) h3Top += el.offsetTop;
                 const h3Left = h3Rect.left + scrollLeft;
 
                 const wrapTop = wrapRect.top + scrollTop;
@@ -146,7 +169,7 @@
 
                 // 중앙 위치를 wrap 기준 %로 계산
                 const centerPos = {
-                    top: ((h3Top + h3Rect.height / 1 - wrapTop) / wrapRect.height) * 100 + "%",
+                    top: ((h3Top + h3Rect.height / 2 - wrapTop) / wrapRect.height) * 100 + "%",
                     left: ((h3Left + h3Rect.width / 2 - wrapLeft) / wrapRect.width) * 100 + "%"
                 };
 
@@ -344,23 +367,31 @@
 
         <section class="section-02">
             <div class="inner">
-                <div class="text_wrap" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-                    <h3 class="craft_title">26년차 집사의 꼼꼼한 손</h3>
-                    <p class="craft">곁의 아이들에게 주고 싶은 것들을 한땀 한땀 만듭니다.<br />
-                        하루종일 누워있어도 좋을<strong>고운 소재,</strong><br />
-                        즐겁게 긁어도 <strong>괜찮을 마감,</strong><br />
-                        부지런히 힘 묻혀도 <strong>걱정없을 원단.</strong><br />
-                        온세상 고양이가 <strong>고롱고롱</strong> 쉴 수있게,<br />
-                        <strong>수익금의 일부를 쉼터에 기부하고 있어요.</strong>
-                    </p>
-                    <p><strong>다리가 불편한 고양이도, 동그렇게말고 싶어하는 고양이도<br />
-                            그저 안락하고 안전하게 쓸 수있는 것을 만들고 싶었죠.</strong><br />
-                        그것이 고롱고롱의 시작이었습니다.<br />
+                <div class="text_wrap">
+                    <h3 class="craft_title" data-aos="fade-up" data-aos-anchor-placement="top-bottom">26년차 집사의 꼼꼼한 손</h3>
 
-                        작은 한 땀 한 땀에 <strong>세상 모든 고양이가 행복해지길 바라는 마음을 듬뿍 담아볼게요.</strong><br />
-                        더 많은 곳에 손길을 건넬 수 있길 바라며,<br />오늘도 열심히 재봉틀을 굴려보겠습니다.<br />
-                        /고롱고롱의 이야기 중
-                    </p>
+                    <ul class="keyword_list">
+                        <li data-aos="fade-up">
+                            <h4>26년차 집사</h4>
+                            <p>곁의 아이들에게 주고 싶은 것들을 한땀 한땀 만듭니다.</p>
+                        </li>
+                        <li data-aos="fade-up" data-aos-delay="150">
+                            <h4>100% 수제</h4>
+                            <p>고운 소재, 괜찮을 마감, 걱정없을 원단.</p>
+                        </li>
+                        <li data-aos="fade-up" data-aos-delay="300">
+                            <h4>수익 일부 쉼터 기부</h4>
+                            <p>수익금의 일부를 쉼터에 기부하고 있어요.</p>
+                        </li>
+                    </ul>
+
+                    <blockquote class="story" data-aos="fade-up">
+                        <p>다리가 불편한 고양이도, 동그렇게말고 싶어하는 고양이도<br />
+                            <strong>그저 안락하고 안전하게 쓸 수있는 것을 만들고 싶었죠.</strong><br />
+                            그것이 고롱고롱의 시작이었습니다.</p>
+                        <cite>/고롱고롱의 이야기 중</cite>
+                    </blockquote>
+
                     <a href="#">더보기</a>
                 </div><!-- text_wrap end -->
 
@@ -513,8 +544,7 @@
                     </div><!-- .text end -->
 
                     <ul class="item">
-                        <li><img src="img/main5-db1.png" alt="눕덕배"></li>
-                        <li><img src="img/main5-db2.png" alt="웅크린덕배"></li>
+                        <li><img src="img/main5-db4.webp" alt="웅크리고 잠든 덕배"></li>
                     </ul><!-- .item end -->
 
 
