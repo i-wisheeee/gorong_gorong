@@ -28,7 +28,6 @@
 
 
 
-            let sectionTop = document.querySelector('.image_wrap').offsetTop;
             window.addEventListener('scroll', () => {
 
 
@@ -78,131 +77,93 @@
             heroCard.add('(min-width: 651px)', () => heroShrink(0.9));
             heroCard.add('(max-width: 650px)', () => heroShrink(0.95));
 
-            let scroll =gsap.utils.toArray('.image_wrap .scroll-box li')
-            let scrollA = gsap.utils.toArray('.image_wrap .scroll-box .a')
-            let scrollB = gsap.utils.toArray('.image_wrap .scroll-box .b')
-            let scrollC = gsap.utils.toArray('.image_wrap .scroll-box .c')
+            let story = document.querySelector('.section-02 .story p');
+            story.innerHTML = story.innerHTML.replace(/(<[^>]+>)|[^\s<]+/g, (word, tag) => tag || `<span>${word}</span>`);
 
-            let scrollTween = gsap.to(scroll, {
-                xPercent: -100 * (scroll.length - 1),
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '.image_wrap',
-                    pin: true,
-                    pinSpacing: true,
-                    scrub: 1,
-                    start: 'center center',
-                    end: () => '+=' + (scroll.length - 1) * scroll[0].offsetWidth,
-                    invalidateOnRefresh: true,
-                    //markers: true
-                }
+            let motion = gsap.matchMedia();
+            motion.add('(prefers-reduced-motion: no-preference)', () => {
+                gsap.from('.section-02 .story p span', {
+                    opacity: 0.15,
+                    stagger: 0.1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.section-02 .story',
+                        start: 'top 80%',
+                        end: 'bottom 45%',
+                        scrub: true
+                    }
+                });
 
-            });
+                gsap.utils.toArray('.section-02 .image_wrap .scroll-box').forEach((row, index) => {
+                    let distance = () => (index % 2 ? 1 : -1) * window.innerWidth * 0.5;
 
-            gsap.to(scrollA, {
-                y: 50,
-                rotate: 10,
-                scrollTrigger: {
-                    trigger: '.image_wrap',
-                    scrub: 2,
-                    end: '200%'
-                }
-            });
-
-            gsap.to(scrollB, {
-                y: -50,
-                rotate: 20,
-                scrollTrigger: {
-                    trigger: '.image_wrap',
-                    scrub: 2,
-                    end: '200%'
-                }
-            });
-
-            gsap.to(scrollC, {
-                y: -50,
-                x: 20,
-                rotate: -10,
-                scrollTrigger: {
-                    trigger: '.image_wrap',
-                    scrub: 2,
-                    end: '200%'
-                }
+                    gsap.fromTo(row, {
+                        x: () => index % 2 ? -distance() : 0
+                    }, {
+                        x: () => index % 2 ? 0 : distance(),
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '.section-02 .image_wrap',
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 1,
+                            invalidateOnRefresh: true
+                        }
+                    });
+                });
             });
             //메인2
 
 
 
             setTimeout(() => {
-                gsap.to(".section-05 .inner .wrap .item", {
+                gsap.to(".section-05 .inner .wrap .item, #item_box", {
                     yPercent: 100, // 위로 100% 이동
+                    ease: "none",
                     scrollTrigger: {
-                        trigger: ".section-05",
+                        trigger: ".section-05 .wrap .item",
                         start: "center center",
-                        end: "bottom top",
+                        end: () => "+=" + document.querySelector(".section-05 .wrap .item").offsetHeight,
                         scrub: true,
+                        invalidateOnRefresh: true,
                         //pin: true,
                     }
                 });
 
                 const items = document.querySelectorAll("#item_box li");
 
-                //  고롱고롱 텍스트 기준 중앙점
                 const wrap = document.querySelector("#item_box");
-                const h3Elem = document.querySelector(".section-05 .wrap .text h3");
 
-                if (!items.length || !wrap || !h3Elem) return;
+                if (!items.length || !wrap) return;
 
-                const h3Rect = h3Elem.getBoundingClientRect();
-                const wrapRect = wrap.getBoundingClientRect();
-
-                // 스크롤 위치 보정
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
-
-                let h3Top = 0;
-                for (let el = h3Elem; el; el = el.offsetParent) h3Top += el.offsetTop;
-                const h3Left = h3Rect.left + scrollLeft;
-
-                const wrapTop = wrapRect.top + scrollTop;
-                const wrapLeft = wrapRect.left + scrollLeft;
-
-                // 중앙 위치를 wrap 기준 %로 계산
-                const centerPos = {
-                    top: ((h3Top + h3Rect.height / 2 - wrapTop) / wrapRect.height) * 100 + "%",
-                    left: ((h3Left + h3Rect.width / 2 - wrapLeft) / wrapRect.width) * 100 + "%"
-                };
-
-                // 퍼질 위치 (퍼센트 기준)
+                // 고양이 양옆 위치 (퍼센트 기준, 왼쪽 오른쪽 번갈아)
                 const spreadPositions = [
-                    { top: "10%", left: "-10%" },
-                    { top: "20%", left: "80%" },
-                    { top: "60%", left: "20%" },
-                    { top: "40%", left: "70%" },
-                    { top: "70%", left: "40%" },
-                    { top: "30%", left: "50%" }
+                    { top: "17%", left: "4%", rotate: -24 },
+                    { top: "23%", left: "76%", rotate: 18 },
+                    { top: "44%", left: "12%", rotate: 14 },
+                    { top: "36%", left: "68%", rotate: -32 },
+                    { top: "62%", left: "1%", rotate: -62 },
+                    { top: "58%", left: "77%", rotate: 48 }
                 ];
-
-                // 시작 위치 설정: h3 중앙 기준
-                items.forEach(item => {
-                    item.style.position = "absolute";
-                    item.style.top = centerPos.top;
-                    item.style.left = centerPos.left;
-                    item.style.transform = "translate(-50%, -50%)";
-                });
 
                 // 스크롤 트리거 애니메이션
                 items.forEach((item, index) => {
-                    gsap.to(item, {
-                        top: spreadPositions[index].top,
-                        left: spreadPositions[index].left,
-                        transform: "translate(0, 0)",
-                        ease: "power2.out",
+                    item.style.top = spreadPositions[index].top;
+                    item.style.left = spreadPositions[index].left;
+
+                    gsap.set(item, { rotation: spreadPositions[index].rotate });
+
+                    // 시작 위치 설정: 화면 양옆 바깥
+                    gsap.from(item, {
+                        x: () => index % 2 ? wrap.offsetWidth - item.offsetLeft : -(item.offsetLeft + item.offsetWidth),
+                        rotation: index % 2 ? 120 : -120,
+                        ease: "none",
                         scrollTrigger: {
-                            trigger: ".section-05",
-                            start: "top 30%",
-                            end: "bottom 20%",
-                            scrub: true
+                            trigger: ".section-05 .wrap .item",
+                            start: "top 80%",
+                            end: "center center",
+                            scrub: true,
+                            invalidateOnRefresh: true
                             // markers: true // 개발 중일 땐 켜도 됨
                         }
                     });
@@ -215,8 +176,6 @@
             window.addEventListener('scroll', () => {
                 let scrollBar = window.scrollY; //현재 스크롤바의 위치
 
-                console.log(prevScrollBar)
-                console.log(scrollBar)
 
 
 
@@ -226,6 +185,8 @@
                 } else {
                     header.classList.remove('active');
                 }
+
+                header.classList.toggle('active-scroll', scrollBar > 50);
 
                 prevScrollBar = scrollBar;
 
@@ -240,7 +201,7 @@
                     $('.loading').animate({
                         opacity: 0, top: '-=100px'
                     }, 800).slideUp();
-                }, 3000);
+                }, 2800);
 
 
             });
@@ -275,6 +236,60 @@
             cartBtn.addEventListener('click', (e) => {
 
                 alert('로그인 후 이용 가능합니다.');
+            });
+
+
+            const menuBtn = document.querySelector('.header .nav .gnb li:last-child a');
+            const setMenu = (open) => {
+                header.classList.toggle('active-menu', open);
+                menuBtn.setAttribute('aria-expanded', open);
+            };
+            setMenu(false);
+
+            menuBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                setMenu(!header.classList.contains('active-menu'));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!header.contains(e.target) || e.target.closest('.center a')) {
+                    setMenu(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') setMenu(false);
+            });
+
+            document.querySelectorAll('.section-03 video').forEach((video) => {
+                new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) video.play().catch(() => { });
+                    else video.pause();
+                }, { rootMargin: '200px' }).observe(video);
+            });
+
+            const imageBox = document.querySelector('.section-06 .image_box');
+            let dragX = null;
+
+            imageBox.addEventListener('pointerdown', (e) => {
+                if (e.pointerType !== 'mouse' || e.button !== 0) return;
+                e.preventDefault();
+                dragX = e.clientX;
+                imageBox.setPointerCapture(e.pointerId);
+                imageBox.classList.add('active-drag');
+            });
+
+            imageBox.addEventListener('pointermove', (e) => {
+                if (dragX === null) return;
+                imageBox.scrollLeft -= e.clientX - dragX;
+                dragX = e.clientX;
+            });
+
+            ['pointerup', 'pointercancel'].forEach((type) => {
+                imageBox.addEventListener(type, () => {
+                    dragX = null;
+                    imageBox.classList.remove('active-drag');
+                });
             });
 
         }; //script end
@@ -344,8 +359,7 @@
                         <button type="button" class="close-btn">닫기</button>
                     </form><!-- .search-form end -->
                 </div><!-- .nav end -->
-            </div><!-- .nav -->
-    </div><!-- .inner end -->
+            </div><!-- .inner end -->
 
     </header><!-- .header end -->
 
@@ -367,85 +381,81 @@
 
         <section class="section-02">
             <div class="inner">
+                <div class="craft_wrap">
+                    <h3 class="craft_title">26년차 집사의<br />
+                        꼼꼼한 손</h3>
+                    <a href="#">더보기</a>
+                </div><!-- craft_wrap end -->
+
                 <div class="text_wrap">
-                    <h3 class="craft_title" data-aos="fade-up" data-aos-anchor-placement="top-bottom">26년차 집사의 꼼꼼한 손</h3>
+                    <blockquote class="story">
+                        <p>다리가 불편한 고양이도, 동그랗게 말고 싶어하는 고양이도<br />
+                            <strong>그저 안락하고 안전하게 쓸 수 있는 것을 만들고 싶었죠.</strong><br />
+                            그것이 고롱고롱의 시작이었습니다.</p>
+                        <cite>고롱고롱의 이야기 중</cite>
+                    </blockquote>
 
                     <ul class="keyword_list">
-                        <li data-aos="fade-up">
+                        <li>
                             <h4>26년차 집사</h4>
-                            <p>곁의 아이들에게 주고 싶은 것들을 한땀 한땀 만듭니다.</p>
+                            <p>곁의 아이들에게 주고 싶은 것들을 한 땀 한 땀 만듭니다.</p>
                         </li>
-                        <li data-aos="fade-up" data-aos-delay="150">
+                        <li>
                             <h4>100% 수제</h4>
-                            <p>고운 소재, 괜찮을 마감, 걱정없을 원단.</p>
+                            <p>고운 소재, 괜찮은 마감, 걱정 없는 원단.</p>
                         </li>
-                        <li data-aos="fade-up" data-aos-delay="300">
+                        <li>
                             <h4>수익 일부 쉼터 기부</h4>
                             <p>수익금의 일부를 쉼터에 기부하고 있어요.</p>
                         </li>
                     </ul>
-
-                    <blockquote class="story" data-aos="fade-up">
-                        <p>다리가 불편한 고양이도, 동그렇게말고 싶어하는 고양이도<br />
-                            <strong>그저 안락하고 안전하게 쓸 수있는 것을 만들고 싶었죠.</strong><br />
-                            그것이 고롱고롱의 시작이었습니다.</p>
-                        <cite>/고롱고롱의 이야기 중</cite>
-                    </blockquote>
-
-                    <a href="#">더보기</a>
                 </div><!-- text_wrap end -->
-
-                <div class="image_wrap" data-aos="fade-up" data-aos-delay="500">
-
-                    <ul class="scroll-box">
-                        <li class="a">
-                            <div class="box"><img src="img/main2-1.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="b">
-                            <div class="box"><img src="img/main2-2.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="c">
-                            <div class="box"><img src="img/main2-3.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="b">
-                            <div class="box"><img src="img/main2-4.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="c">
-                            <div class="box"><img src="img/main2-5.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="a">
-                            <div class="box"><img src="img/main2-6.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="c">
-                            <div class="box"><img src="img/main2-7.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="b">
-                            <div class="box"><img src="img/main2-8.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="a">
-                            <div class="box"><img src="img/main2-9.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="b">
-                            <div class="box"><img src="img/main2-10.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="c">
-                            <div class="box"><img src="img/main2-11.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="b">
-                            <div class="box"><img src="img/main2-12.jpg" alt="메인2사진"></div>
-                        </li>
-                        <li class="a">
-                            <div class="box"><img src="img/main2-13.jpg" alt="메인2사진"></div>
-                        </li>
-
-                    </ul><!-- .scroll-box -->
-
-                </div><!-- image_wrap end -->
-
-
-
-
             </div><!-- .inner end -->
+
+            <div class="image_wrap" aria-hidden="true">
+                    <ul class="scroll-box">
+                        <li>고롱고롱</li>
+                        <li><img src="img/main2-3.jpg" alt=""></li>
+                        <li>골골골</li>
+                        <li><img src="img/main2-2.jpg" alt=""></li>
+                        <li>고롱고롱</li>
+                        <li><img src="img/main2-3.jpg" alt=""></li>
+                        <li>골골골</li>
+                        <li><img src="img/main2-2.jpg" alt=""></li>
+                        <li>고롱고롱</li>
+                        <li><img src="img/main2-3.jpg" alt=""></li>
+                        <li>골골골</li>
+                        <li><img src="img/main2-2.jpg" alt=""></li>
+                    </ul>
+                    <ul class="scroll-box">
+                        <li>한 땀 한 땀</li>
+                        <li><img src="img/main2-7.jpg" alt=""></li>
+                        <li>꼼꼼하게</li>
+                        <li><img src="img/main2-6.jpg" alt=""></li>
+                        <li>한 땀 한 땀</li>
+                        <li><img src="img/main2-7.jpg" alt=""></li>
+                        <li>꼼꼼하게</li>
+                        <li><img src="img/main2-6.jpg" alt=""></li>
+                        <li>한 땀 한 땀</li>
+                        <li><img src="img/main2-7.jpg" alt=""></li>
+                        <li>꼼꼼하게</li>
+                        <li><img src="img/main2-6.jpg" alt=""></li>
+                    </ul>
+                    <ul class="scroll-box">
+                        <li>포옥 담기는</li>
+                        <li><img src="img/main2-8.jpg" alt=""></li>
+                        <li>낮잠</li>
+                        <li><img src="img/main2-13.jpg" alt=""></li>
+                        <li>포옥 담기는</li>
+                        <li><img src="img/main2-8.jpg" alt=""></li>
+                        <li>낮잠</li>
+                        <li><img src="img/main2-13.jpg" alt=""></li>
+                        <li>포옥 담기는</li>
+                        <li><img src="img/main2-8.jpg" alt=""></li>
+                        <li>낮잠</li>
+                        <li><img src="img/main2-13.jpg" alt=""></li>
+                    </ul>
+            </div><!-- image_wrap end -->
         </section><!-- section-02 end -->
 
 
@@ -454,8 +464,8 @@
         <section class="section-03">
 
             <div class="video">
-                <video src="img/main3-pc.mp4" autoplay muted loop playsinline class="pc"></video>
-                <video src="img/main3-mobile.mp4" autoplay muted loop playsinline class="mobile"></video>
+                <video src="img/main3-pc.mp4" muted loop playsinline preload="none" class="pc"></video>
+                <video src="img/main3-mobile-s.mp4" muted loop playsinline preload="none" class="mobile"></video>
             </div><!-- videoend -->
 
 
@@ -477,7 +487,7 @@
                         <div class="left">
                             <div class="text">
                                 <h2>뚱카롱</h2>
-                                <p>가운데가 살짝 떠있는 해먹스타일 방식.👀<br />
+                                <p>가운데가 살짝 떠 있는 해먹스타일 방식.👀<br />
                                     고롱고롱의 베스트셀러지요.<br />
                                     고양이가 가운데에 자리잡고 앉으면<br />
                                     부드럽게 아래로 쳐지면서 몸이 포옥 담기는 디자인입니다.<br /></p>
@@ -499,8 +509,9 @@
                             <div class="text">
                                 <h2>바니쿠션🐰</h2>
                                 <p>고양이도 집사도 만족하는 바니쿠션.<br />
-                                    하루종일 물고 뜯고 핥아도 안전하게.<br />
-                                    아이들을 귀하게 여기고 아끼는 마음을 담아 정성스레 만들었습니다.<br /></p>
+                                    하루 종일 물고 뜯고 핥아도 안전하게.<br />
+                                    아이들을 귀하게 여기고 아끼는 마음을 담아 <br />
+                                    정성스레 만들었습니다.<br /></p>
                             </div><!-- text end -->
                             <div class="btn">
                                 <a href="#">바니쿠션 보러가기</a>
@@ -518,12 +529,12 @@
                         <div class="left">
                             <div class="text">
                                 <h2>집사의 고롱템</h2>
-                                <p>집사들도 고롱고롱 할 수있는 집사의 고롱템.<br />
+                                <p>집사들도 고롱고롱 할 수 있는 집사의 고롱템.<br />
                                     꼼꼼한 바느질과 부드럽고 유니크한<br />
                                     천연원단들로 만들었습니다.🧶<br /></p>
                             </div><!-- text end -->
                             <div class="btn">
-                                <a href="#">집사의 고롱템보러가기</a>
+                                <a href="#">집사의 고롱템 보러가기</a>
                             </div><!-- .btn end -->
                         </div><!-- .left end -->
                     </div><!-- div.item_inner -->
@@ -544,24 +555,24 @@
                     </div><!-- .text end -->
 
                     <ul class="item">
-                        <li><img src="img/main5-db4.webp" alt="웅크리고 잠든 덕배"></li>
+                        <li><img src="img/main5-db5.png" alt="웅크리고 잠든 덕배"></li>
                     </ul><!-- .item end -->
 
 
 
 
                     <ul id="item_box">
-                        <li><img src="img/main5-jang1.png" alt="장난감1" data-scroll data-scroll-delay="0.06"
+                        <li><img src="img/main5-jang1.webp" alt="장난감1" data-scroll data-scroll-delay="0.06"
                                 data-scroll-speed="6" data-scroll-repeat></li>
-                        <li><img src="img/main5-jang2.png" alt="장난감2" data-scroll data-scroll-delay="0.06"
+                        <li><img src="img/main5-jang2.webp" alt="장난감2" data-scroll data-scroll-delay="0.06"
                                 data-scroll-speed="6" data-scroll-repeat></li>
-                        <li><img src="img/main5-jang3.png" alt="장난감3" data-scroll data-scroll-delay="0.06"
+                        <li><img src="img/main5-jang3.webp" alt="장난감3" data-scroll data-scroll-delay="0.06"
                                 data-scroll-speed="6" data-scroll-repeat></li>
-                        <li><img src="img/main5-jang4.png" alt="장난감4" data-scroll data-scroll-delay="0.06"
+                        <li><img src="img/main5-jang4.webp" alt="장난감4" data-scroll data-scroll-delay="0.06"
                                 data-scroll-speed="6" data-scroll-repeat></li>
-                        <li><img src="img/main5-jang5.png" alt="장난감5" data-scroll data-scroll-delay="0.06"
+                        <li><img src="img/main5-jang5.webp" alt="장난감5" data-scroll data-scroll-delay="0.06"
                                 data-scroll-speed="6" data-scroll-repeat></li>
-                        <li><img src="img/main5-jang1.png" alt="장난감6" data-scroll data-scroll-delay="0.06"
+                        <li><img src="img/main5-jang1.webp" alt="장난감6" data-scroll data-scroll-delay="0.06"
                                 data-scroll-speed="6" data-scroll-repeat></li>
                     </ul><!-- item_box end -->
                 </div><!-- wrap end -->
@@ -570,29 +581,29 @@
                 <div class="box_wrap">
 
                     <ul class="box-01">
-                        <li><img src="img/main5-2.png" alt="방석1"></li>
-                        <li><img src="img/main5-5.png" alt="방석2"></li>
-                        <li><img src="img/main5-1.png" alt="방석3"></li>
-                        <li><img src="img/main5-4.png" alt="방석4"></li>
-                        <li><img src="img/main5-3.png" alt="방석5"></li>
-                        <li><img src="img/main5-7.png" alt="방석6"></li>
-                        <li><img src="img/main5-9.png" alt="방석7"></li>
-                        <li><img src="img/main5-8.png" alt="방석8"></li>
-                        <li><img src="img/main5-6.png" alt="방석9"></li>
+                        <li><img src="img/main5-2.webp" alt="방석1"></li>
+                        <li><img src="img/main5-5.webp" alt="방석2"></li>
+                        <li><img src="img/main5-1.webp" alt="방석3"></li>
+                        <li><img src="img/main5-4.webp" alt="방석4"></li>
+                        <li><img src="img/main5-3.webp" alt="방석5"></li>
+                        <li><img src="img/main5-7.webp" alt="방석6"></li>
+                        <li><img src="img/main5-9.webp" alt="방석7"></li>
+                        <li><img src="img/main5-8.webp" alt="방석8"></li>
+                        <li><img src="img/main5-6.webp" alt="방석9"></li>
 
                     </ul><!-- .box end -->
 
 
                     <ul class="box-02">
-                        <li><img src="img/main5-1.png" alt="방석1"></li>
-                        <li><img src="img/main5-2.png" alt="방석2"></li>
-                        <li><img src="img/main5-3.png" alt="방석3"></li>
-                        <li><img src="img/main5-4.png" alt="방석4"></li>
-                        <li><img src="img/main5-5.png" alt="방석5"></li>
-                        <li><img src="img/main5-6.png" alt="방석6"></li>
-                        <li><img src="img/main5-7.png" alt="방석7"></li>
-                        <li><img src="img/main5-8.png" alt="방석8"></li>
-                        <li><img src="img/main5-9.png" alt="방석9"></li>
+                        <li><img src="img/main5-1.webp" alt="방석1"></li>
+                        <li><img src="img/main5-2.webp" alt="방석2"></li>
+                        <li><img src="img/main5-3.webp" alt="방석3"></li>
+                        <li><img src="img/main5-4.webp" alt="방석4"></li>
+                        <li><img src="img/main5-5.webp" alt="방석5"></li>
+                        <li><img src="img/main5-6.webp" alt="방석6"></li>
+                        <li><img src="img/main5-7.webp" alt="방석7"></li>
+                        <li><img src="img/main5-8.webp" alt="방석8"></li>
+                        <li><img src="img/main5-9.webp" alt="방석9"></li>
 
                     </ul><!-- .box-02 end -->
                 </div><!-- .box_wrap end -->
@@ -661,19 +672,19 @@
 
                 <div class="image_box">
                     <ul>
-                        <li><img src="img/main6-1.jpg" alt="실종동물1"></li>
-                        <li><img src="img/main6-2.jpg" alt="실종동물2"></li>
-                        <li><img src="img/main6-3.jpg" alt="실종동물3"></li>
-                        <li><img src="img/main6-4.jpg" alt="실종동물4"></li>
-                        <li><img src="img/main6-5.jpg" alt="실종동물5"></li>
+                        <li><img src="img/main6-1.jpg" alt="실종 강아지 호랑이를 찾는 전단지"></li>
+                        <li><img src="img/main6-2.jpg" alt="실종 고양이 냥톨이를 찾는 전단지"></li>
+                        <li><img src="img/main6-3.jpg" alt="실종 강아지 코코를 찾는 전단지"></li>
+                        <li><img src="img/main6-4.jpg" alt="실종 고양이 노벨이를 찾는 전단지"></li>
+                        <li><img src="img/main6-5.jpg" alt="실종 고양이 먼지를 찾는 전단지"></li>
 
                     </ul>
                 </div><!-- .image_box end -->
 
                 <div class="text_wrap">
                     <ul>
-                        <li>더 자세히 알고싶다면?</li>
-                        <li><a href="#">https://www.animal.go.kr/front/index.do</a></li>
+                        <li>더 자세히 알고 싶다면?</li>
+                        <li><a href="https://www.animal.go.kr/front/index.do" target="_blank" rel="noopener">https://www.animal.go.kr/front/index.do</a></li>
                         <li>👈 국가동물보호 정보시스템 주소</li>
                     </ul>
                 </div><!-- text_wrap end -->
@@ -699,15 +710,15 @@
             <div class="inner">
                 <div class="image" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
                     <ul>
-                        <li><img src="img/main8-1.png" alt="인스타이미지1"></li>
-                        <li><img src="img/main8-3.png" alt="인스타이미지2"></li>
+                        <li><img src="img/main8-1.jpg" alt="인스타이미지1"></li>
+                        <li><img src="img/main8-3.jpg" alt="인스타이미지2"></li>
                     </ul>
 
                 </div><!-- .image end -->
                 <div class="right">
                     <div class="text" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
                         <h3>@gorong_gorong</h3>
-                        <p>고롱고롱으로 놀러오실래요?</p>
+                        <p>고롱고롱으로 놀러 오실래요?</p>
 
                     </div><!-- .text end -->
                     <div class="icon">
