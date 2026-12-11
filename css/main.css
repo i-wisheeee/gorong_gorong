@@ -488,23 +488,18 @@ body {
 .section-02 {
     width: 100%;
     background: #FFF6E5;
-    padding: 180px 0 120px;
+    padding: 200px 0 140px;
     word-break: keep-all;
 }
 
 .section-02 .inner {
-    width: calc(100% - 80px);
-    max-width: 1200px;
+    width: calc(100% - 40px);
+    max-width: 760px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-        'title title'
-        'story list'
-        'link list';
-    column-gap: 100px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .section-02 .inner .craft_wrap,
@@ -513,13 +508,13 @@ body {
 }
 
 .section-02 .inner .craft_wrap .craft_title {
-    grid-area: title;
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1.25;
-    letter-spacing: -0.04em;
+    order: 1;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
     color: #3A2412;
-    margin-bottom: 72px;
+    margin-bottom: 48px;
 }
 
 .section-02 .inner .craft_wrap .craft_title br {
@@ -527,104 +522,97 @@ body {
 }
 
 .section-02 .inner .text_wrap .story {
-    grid-area: story;
+    order: 2;
 }
 
 .section-02 .inner .text_wrap .story p {
-    font-size: 26px;
+    font-size: 21px;
     font-weight: 500;
-    line-height: 1.85;
-    letter-spacing: -0.02em;
+    line-height: 2.1;
+    letter-spacing: -0.01em;
     color: #3A2412;
-}
-
-.section-02 .inner .text_wrap .story p br {
-    display: none;
 }
 
 .section-02 .inner .text_wrap .story p strong {
     font-weight: 700;
-    background: linear-gradient(transparent 62%, #FAE38C 62%, #FAE38C 90%, transparent 90%);
 }
 
 .section-02 .inner .text_wrap .story cite {
     display: block;
-    margin-top: 24px;
-    font-size: 15px;
+    margin-top: 28px;
+    font-size: 14px;
     font-style: normal;
     color: #7A6A5A;
 }
 
 .section-02 .inner .craft_wrap a {
-    grid-area: link;
-    justify-self: start;
+    order: 3;
     margin-top: 48px;
-    padding: 16px 40px;
-    border-radius: 40px;
-    background: #3A2412;
-    color: #FFF6E5;
-    font-size: 16px;
-    font-weight: 700;
+    background-color: #FAE38C;
+    display: inline-block;
+    border: 1px solid #B7B2B2;
+    width: 130px;
+    height: 42px;
+    text-align: center;
+    line-height: 42px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #222222;
 }
 
 .section-02 .inner .craft_wrap a:hover {
-    background: #FAE38C;
-    color: #3A2412;
-}
-
-.section-02 .inner .text_wrap .keyword_list {
-    grid-area: list;
-    border-top: 2px solid #3A2412;
-}
-
-.section-02 .inner .text_wrap .keyword_list li {
-    padding: 32px 0;
-    border-bottom: 1px solid rgba(58, 36, 18, 0.2);
-}
-
-.section-02 .inner .text_wrap .keyword_list li h4 {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #3A2412;
-    margin-bottom: 10px;
-}
-
-.section-02 .inner .text_wrap .keyword_list li p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #6B5A4A;
+    color: #F2F2F2;
+    background-color: #61AEF6;
 }
 
 .section-02 .image_wrap {
     margin-top: 180px;
     overflow: hidden;
+    border-bottom: 2px solid #3A2412;
 }
 
 .section-02 .image_wrap .scroll-box {
     display: flex;
-    align-items: center;
-    gap: 40px;
     width: max-content;
-    padding: 18px 0;
-    font-size: 120px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.2;
-    white-space: nowrap;
-    color: #3A2412;
+    border-top: 2px solid #3A2412;
 }
 
 .section-02 .image_wrap .scroll-box:nth-child(2) {
     background: #FAE38C;
 }
 
-.section-02 .image_wrap .scroll-box li img {
-    display: block;
-    width: 240px;
-    height: 124px;
-    object-fit: cover;
-    border-radius: 100px;
+.section-02 .image_wrap .scroll-box li {
+    display: flex;
+    align-items: baseline;
+    position: relative;
+    gap: 24px;
+    padding: 36px 80px;
+    white-space: nowrap;
+}
+
+.section-02 .image_wrap .scroll-box li::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -24px;
+    width: 48px;
+    height: 48px;
+    translate: 0 -50%;
+    rotate: 30deg;
+    background: url('../img/paw.png') center / contain no-repeat;
+}
+
+.section-02 .image_wrap .scroll-box li h4 {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: #3A2412;
+}
+
+.section-02 .image_wrap .scroll-box li p {
+    font-size: 18px;
+    color: #3A2412;
 }
 
 /* 메인3 */
@@ -1847,22 +1835,11 @@ body {
 
 @media screen and (max-width: 760px) {
     .section-02 {
-        padding: 100px 0 60px;
-    }
-
-    .section-02 .inner {
-        width: calc(100% - 40px);
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-template-areas:
-            'title'
-            'story'
-            'link'
-            'list';
+        padding: 110px 0 80px;
     }
 
     .section-02 .inner .craft_wrap .craft_title {
-        font-size: 34px;
+        font-size: 28px;
         margin-bottom: 32px;
     }
 
@@ -1871,25 +1848,46 @@ body {
     }
 
     .section-02 .inner .text_wrap .story p {
-        font-size: 19px;
+        font-size: 17px;
+        line-height: 2;
     }
 
-    .section-02 .inner .craft_wrap a {
-        margin-top: 32px;
-        padding: 14px 32px;
+    .section-02 .inner .text_wrap .story p br {
+        display: none;
     }
 
-    .section-02 .inner .text_wrap .keyword_list {
-        margin-top: 56px;
+    .section-02 .image_wrap {
+        margin-top: 90px;
     }
 
-    .section-02 .inner .text_wrap .keyword_list li {
-        padding: 22px 0;
+    .section-02 .image_wrap .scroll-box li {
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px 36px;
     }
 
-    .section-02 .inner .text_wrap .keyword_list li h4 {
-        font-size: 22px;
+    .section-02 .image_wrap .scroll-box li::after {
+        right: -13px;
+        width: 26px;
+        height: 26px;
     }
+
+    .section-02 .image_wrap .scroll-box li h4 {
+        font-size: 30px;
+    }
+
+    .section-02 .image_wrap .scroll-box li p {
+        font-size: 14px;
+    }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1910,20 +1908,8 @@ body {
 
 
 
-    .section-02 .image_wrap {
-        margin-top: 90px;
-    }
 
-    .section-02 .image_wrap .scroll-box {
-        gap: 20px;
-        padding: 10px 0;
-        font-size: 60px;
-    }
 
-    .section-02 .image_wrap .scroll-box li img {
-        width: 110px;
-        height: 58px;
-    }
 
     .main .main_visual .hero h2 {
         font-size: 49px;
