@@ -569,13 +569,13 @@ body {
 .section-02 .image_wrap {
     margin-top: 180px;
     overflow: hidden;
-    border-bottom: 2px solid #3A2412;
+    border-bottom: 1px solid #3A2412;
 }
 
 .section-02 .image_wrap .scroll-box {
     display: flex;
     width: max-content;
-    border-top: 2px solid #3A2412;
+    border-top: 1px solid #3A2412;
 }
 
 .section-02 .image_wrap .scroll-box:nth-child(2) {
