@@ -462,22 +462,27 @@ body {
     object-position: center;
 }
 
-.main .main_visual .hero h2 {
+.main .main_visual .hero .copy_wrap {
     position: absolute;
-    top: 68vh;
+    top: 82vh;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 2;
-    line-height: 1.25;
-    font-size: 130px;
-    color: #3A2412;
-    text-shadow: 0 0 12px rgba(255, 246, 229, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
     text-align: center;
     white-space: nowrap;
 }
 
-.main .main_visual .hero h2 br {
-    display: none;
+.main .main_visual .hero .copy_wrap h2 {
+    line-height: 1.25;
+    font-size: 100px;
+    color: #3A2412;
+    -webkit-text-stroke: 0.02em #3A2412;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 2px rgba(255, 246, 229, 0.9), 0 0 18px rgba(255, 246, 229, 0.85), 0 0 40px rgba(255, 246, 229, 0.6);
 }
 
 .main .main_visual .hero .hint {
@@ -569,17 +574,53 @@ body {
 .section-02 .image_wrap {
     margin-top: 180px;
     overflow: hidden;
-    border-bottom: 1px solid #3A2412;
+}
+
+.section-02 .image_wrap .scroll_row {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-02 .image_wrap .scroll_row + .scroll_row {
+    margin-top: -20px;
+}
+
+.section-02 .image_wrap .scroll_row::before,
+.section-02 .image_wrap .scroll_row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-repeat: repeat-x;
+    background-size: 700px 20px;
+    background-image: url('../img/wave-line.svg');
+    pointer-events: none;
+}
+
+.section-02 .image_wrap .scroll_row::before {
+    top: 0;
+}
+
+.section-02 .image_wrap .scroll_row::after {
+    bottom: 0;
+}
+
+.section-02 .image_wrap .scroll_row:nth-child(2) {
+    background: linear-gradient(#FAE38C, #FAE38C) 0 20px / 100% calc(100% - 40px) no-repeat;
+}
+
+.section-02 .image_wrap .scroll_row:nth-child(2)::before {
+    background-image: url('../img/wave-fill-top.svg');
+}
+
+.section-02 .image_wrap .scroll_row:nth-child(2)::after {
+    background-image: url('../img/wave-fill-bottom.svg');
 }
 
 .section-02 .image_wrap .scroll-box {
     display: flex;
     width: max-content;
-    border-top: 1px solid #3A2412;
-}
-
-.section-02 .image_wrap .scroll-box:nth-child(2) {
-    background: #FAE38C;
 }
 
 .section-02 .image_wrap .scroll-box li {
@@ -1386,7 +1427,7 @@ body {
 
 /* 미디어쿼리 */
 @media screen and (max-width: 1700px) {
-    .main .main_visual .hero h2 {
+    .main .main_visual .hero .copy_wrap h2 {
         font-size: 96px;
     }
 
@@ -1397,7 +1438,7 @@ body {
 }
 
 @media screen and (max-width: 1200px) {
-    .main .main_visual .hero h2 {
+    .main .main_visual .hero .copy_wrap h2 {
         font-size: 69px;
     }
 
@@ -1529,7 +1570,7 @@ body {
         min-width: 340px;
     }
 
-    .main .main_visual .hero h2 {
+    .main .main_visual .hero .copy_wrap h2 {
         font-size: 58px;
     }
 
@@ -1860,6 +1901,21 @@ body {
         margin-top: 90px;
     }
 
+    .section-02 .image_wrap .scroll_row + .scroll_row {
+        margin-top: -12px;
+    }
+
+    .section-02 .image_wrap .scroll_row::before,
+    .section-02 .image_wrap .scroll_row::after {
+        height: 12px;
+        background-size: 420px 12px;
+    }
+
+    .section-02 .image_wrap .scroll_row:nth-child(2) {
+        background-position: 0 12px;
+        background-size: 100% calc(100% - 24px);
+    }
+
     .section-02 .image_wrap .scroll-box li {
         flex-direction: column;
         gap: 6px;
@@ -1911,7 +1967,7 @@ body {
 
 
 
-    .main .main_visual .hero h2 {
+    .main .main_visual .hero .copy_wrap h2 {
         font-size: 49px;
     }
 
@@ -2110,21 +2166,20 @@ body {
         background: linear-gradient(to bottom, #FFF6E5, rgba(255, 246, 229, 0));
     }
 
-    .main .main_visual .hero h2 {
+    .main .main_visual .hero .copy_wrap {
         top: 115px;
         left: 0;
         right: 0;
-        height: calc(40vh - 115px);
-        display: flex;
-        align-items: center;
+        height: calc(40vh - 115px - 28px);
         justify-content: center;
+        gap: 8px;
+        padding: 0;
         transform: none;
-        font-size: 11vw;
-        text-shadow: none;
     }
 
-    .main .main_visual .hero h2 br {
-        display: inline;
+    .main .main_visual .hero .copy_wrap h2 {
+        font-size: 11vw;
+        text-shadow: none;
     }
 
     .main .main_visual .hero .hint {
